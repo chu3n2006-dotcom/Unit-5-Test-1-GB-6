@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 5: Natural Wonders of Vietnam - Test 1 (Online Quiz)</title>
+  <!-- Tải Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            emerald: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .underline-phonetic {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      font-weight: 700;
+      color: #047857;
+    }
+    /* Tùy chỉnh thanh cuộn nhẹ nhàng */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Thanh Header cố định trên cùng -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-bold shadow-sm shrink-0">
+          🌿
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+            UNIT 5: NATURAL WONDERS OF VIETNAM
+          </h1>
+          <p class="text-xs sm:text-sm text-emerald-700 font-medium">
+            Test 1 • 40 câu trắc nghiệm • Chuẩn đạt: ≥ 8.5 điểm
+          </p>
+        </div>
+      </div>
+
+      <!-- Tiến độ & Trạng thái bài làm -->
+      <div class="flex items-center gap-3 sm:gap-5 ml-auto">
+        <div id="statusBadge" class="hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+          Chấm tức thì từng câu
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-slate-500 font-medium">Điểm hiện tại</div>
+          <div id="liveScoreDisplay" class="text-sm font-extrabold text-emerald-600">0.00 / 10</div>
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-slate-500 font-medium">Tiến độ</div>
+          <div class="text-sm font-bold text-slate-800">
+            <span id="answeredCount" class="text-emerald-600">0</span>/40
+          </div>
+        </div>
+        <div class="w-16 sm:w-24 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+          <div id="progressBar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    
+    <!-- Cột trái: Thông tin học sinh & Danh sách 40 câu hỏi -->
+    <div class="lg:col-span-8 space-y-6">
+      
+      <!-- Thẻ thông tin học sinh & Quy định làm bài -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span>🧑‍🎓</span> Thông tin học sinh & Quy định
+          </h2>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 w-fit">
+            Điểm đạt tối thiểu: 8.5 / 10 (≥ 34/40 câu)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1">
+              Họ và tên học sinh <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="studentName"
+              placeholder="Ví dụ: Nguyễn Văn An"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+            />
+          </div>
+          <div>
+            <label for="studentClass" class="block text-sm font-semibold text-slate-700 mb-1">
+              Lớp / Trường <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="studentClass"
+              placeholder="Ví dụ: Lớp 6A1"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+            />
+          </div>
+        </div>
+
+        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 text-xs sm:text-sm text-emerald-900 space-y-1">
+          <p class="font-semibold">📌 Hướng dẫn làm bài:</p>
+          <ul class="list-disc list-inside space-y-1 text-emerald-800">
+            <li>Ngay khi bạn chọn đáp án cho <strong>từng câu hỏi</strong>, hệ thống sẽ lập tức chấm <strong>Đúng / Sai</strong> và hiển thị <strong>giải thích chi tiết</strong> ngay bên dưới.</li>
+            <li>Sau khi làm xong cả <strong>40 câu hỏi</strong>, nếu có câu làm sai, bạn được phép <strong>trả lời lại các câu sai 1 lần duy nhất ở cuối bài</strong>.</li>
+            <li>Tổng điểm cuối cùng <strong>dưới 8.5 điểm</strong> được tính là <strong>Chưa đạt</strong> và hệ thống sẽ yêu cầu làm lại từ đầu.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Hộp thông báo lỗi / nhắc nhở (thay thế alert) -->
+      <div id="toastBanner" class="hidden rounded-2xl p-4 border shadow-sm animate-fade-in"></div>
+
+      <!-- Khu vực hiển thị 40 câu hỏi (được render động bằng JS) -->
+      <div id="quizContainer" class="space-y-6"></div>
+
+      <!-- Khu vực Hoàn thành & Tổng kết cuối trang -->
+      <section id="bottomActionSection" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <!-- Nút xem tổng kết lần 1 -->
+        <div id="firstSubmitBox" class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">Hoàn thành & Xem tổng kết điểm số</h3>
+            <p class="text-sm text-slate-500">Làm xong tất cả 40 câu để mở khóa bảng tổng kết và chế độ sửa lại câu sai (1 lần duy nhất).</p>
+          </div>
+          <button
+            type="button"
+            onclick="handleFirstSubmit()"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition cursor-pointer"
+          >
+            Hoàn thành & Xem tổng kết
+          </button>
+        </div>
+
+        <!-- Khu vực hiển thị danh sách RIÊNG các câu sai ở cuối bài để làm lại 1 lần duy nhất -->
+        <div id="retrySectionBox" class="hidden space-y-5 animate-fade-in">
+          <div class="p-4 sm:p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-extrabold text-base sm:text-lg flex items-center gap-2 text-amber-900">
+                <span>✍️</span> Làm lại các câu sai (1 lần duy nhất ở cuối bài)
+              </h3>
+              <span id="retryProgressPill" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-200 text-amber-900">
+                Đã sửa 0/0 câu
+              </span>
+            </div>
+            <p class="text-sm mt-1.5 text-amber-900">
+              Dưới đây là các câu bạn đã trả lời sai ở lượt đầu. Mỗi câu chỉ được phép chọn lại <strong>1 lần duy nhất</strong> và sẽ chấm điểm, giải thích ngay lập tức!
+            </p>
+          </div>
+
+          <!-- Danh sách thẻ câu hỏi sai được render riêng tại đây -->
+          <div id="retryQuestionsList" class="space-y-4"></div>
+
+          <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+            <button
+              type="button"
+              onclick="finishRetryAndShowFinal()"
+              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-[0.99] text-white font-bold text-sm shadow-md transition cursor-pointer"
+            >
+              Cập nhật & Xem kết quả cuối cùng
+            </button>
+          </div>
+        </div>
+
+        <!-- Khu vực Kết quả sau khi hoàn thành -->
+        <div id="resultSummaryBox" class="hidden space-y-5 animate-fade-in"></div>
+      </section>
+    </div>
+
+    <!-- Cột phải: Bảng điều hướng câu hỏi nhanh (Sticky trên desktop) -->
+    <aside class="lg:col-span-4">
+      <div class="sticky top-20 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wide">Bảng câu hỏi (1 - 40)</h3>
+          <span id="navScoreChip" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">
+            0.00 / 10 đ
+          </span>
+        </div>
+
+        <!-- Chú thích màu sắc -->
+        <div class="grid grid-cols-2 gap-2 text-xs text-slate-600">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span> Chưa làm
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span> Trả lời đúng
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-rose-500 inline-block"></span> Trả lời sai
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-amber-500 inline-block"></span> Đang sửa ở cuối
+          </div>
+        </div>
+
+        <!-- Lưới 40 nút điều hướng -->
+        <div id="questionNavGrid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-5 gap-2"></div>
+
+        <!-- Nút thao tác nhanh ở sidebar -->
+        <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
+          <button
+            id="sidebarSubmitBtn"
+            type="button"
+            onclick="handleFirstSubmit()"
+            class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition cursor-pointer"
+          >
+            Xem tổng kết bài làm
+          </button>
+          <button
+            id="sidebarResetBtn"
+            type="button"
+            onclick="resetFullQuiz()"
+            class="w-full py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition cursor-pointer"
+          >
+            Làm lại từ đầu
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+    <div class="max-w-6xl mx-auto px-4 text-center text-xs sm:text-sm text-slate-500">
+      Hệ thống luyện tập tiếng Anh trực tuyến • <strong>Unit 5: Natural Wonders of Vietnam (Test 1)</strong>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU ĐỀ THI & ĐOẠN VĂN / BIỂN BÁO MINH HỌA (40 CÂU HỎI CHUẨN XÁC)
+    // =========================================================================
+    const PASSING_SCORE = 8.5;
+
+    // Các khối nội dung chung (Đoạn văn / Hướng dẫn phần thi) gắn với nhóm câu hỏi
+    const SECTIONS_META = {
+      1: {
+        title: "Part 1: Pronunciation (Phát âm)",
+        instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions."
+      },
+      3: {
+        title: "Part 2: Word Stress (Trọng âm)",
+        instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions."
+      },
+      5: {
+        title: "Part 3: Vocabulary & Grammar (Từ vựng & Ngữ pháp)",
+        instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions."
+      },
+      13: {
+        title: "Part 4: Reading Announcement (Đọc thông báo & điền từ)",
+        instruction: "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.",
+        passageHtml: `
+          <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl p-5 shadow-inner">
+            <div class="text-center font-extrabold text-emerald-900 text-base sm:text-lg tracking-wide pb-3 mb-3 border-b border-emerald-200">
+              🎤 ANNOUNCEMENT: NATURAL WONDERS OF VIETNAM 🌿
+            </div>
+            <div class="text-slate-800 text-sm sm:text-base leading-relaxed space-y-2">
+              <p class="font-semibold">Good morning, everyone!</p>
+              <p>
+                Get ready for an <strong>(13) _________</strong> journey as we explore the natural wonders of Vietnam! 
+                From the stunning mountains of Sapa to the breathtaking waterfalls in Da Lat, Vietnam is full of diverse landscapes that are truly <strong>(14) _________</strong>. 
+                Don’t forget <strong>(15) _________</strong> your backpack with essential items like a torch, walking boots, sun cream, and even a plaster—just in case! 
+                Whether you're hiking through a forest, exploring a deep cave, or relaxing by a quiet lake, every moment will be special. 
+                Let’s make this trip both fun <strong>(16) _________</strong> safe!
+              </p>
+              <p class="font-semibold pt-1">Thank you! 🌄🌊⛺</p>
+            </div>
+          </div>
+        `
+      },
+      17: {
+        title: "Part 5: Sentence Arrangement & Paragraph Completion (Sắp xếp đoạn văn)",
+        instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to questions 17 and 18."
+      },
+      19: {
+        title: "Part 6: Cloze Reading Passage (Đọc hiểu điền từ)",
+        instruction: "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each numbered blank from 19 to 24.",
+        passageHtml: `
+          <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">📖 Reading Passage (Questions 19 - 24)</div>
+            <p class="text-slate-800 text-sm sm:text-base leading-relaxed">
+              Viet Nam is in South-East Asia. It has <strong>(19) _________</strong> of beautiful mountains, rivers and beaches. 
+              <strong>(20) _________</strong> are two long rivers in Viet Nam: the Red River in the North and the Mekong River in the South. 
+              The Mekong River is the <strong>(21) _________</strong> river in the South-East Asia and of course it is longer than the Red River. 
+              The Mekong River starts at Tibet and <strong>(22) _________</strong> to the East Sea. 
+              Fansipan is the highest <strong>(23) _________</strong> in Viet Nam. It’s 3,143 meters <strong>(24) _________</strong>. 
+              Viet Nam also has many nice beaches such as Tra Co, Sam Son, Nha Trang and Vung Tau.
+            </p>
+          </div>
+        `
+      },
+      25: {
+        title: "Part 7: Sentence Transformation (Viết lại câu đồng nghĩa)",
+        instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions."
+      },
+      27: {
+        title: "Part 8: Sentence Building (Dựng câu từ từ gợi ý)",
+        instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions."
+      },
+      29: {
+        title: "Part 9: Signs and Notices (Đọc hiểu biển báo)",
+        instruction: "Read the following sign or notice and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions."
+      },
+      31: {
+        title: "Part 10: Reading Comprehension (Đọc hiểu trả lời câu hỏi)",
+        instruction: "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.",
+        passageHtml: `
+          <div class="bg-sky-50/80 border-2 border-sky-200 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-sky-200 pb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-800">🏖️ Reading Passage: Nha Trang (Questions 31 - 36)</span>
+            </div>
+            <div class="text-slate-800 text-sm sm:text-base leading-relaxed space-y-2.5">
+              <p>
+                When people talk about Nha Trang, the biggest city in Khanh Hoa Province, they often think of a tropical paradise with a long coastline and beautiful white sandy beaches.
+              </p>
+              <p>
+                In the morning or afternoon, tourists can take part in various outdoor activities such as mud bathing, swimming, scuba diving and snorkeling. Scuba diving and snorkeling are both interesting sports as swimmers swim underwater and admire the lives at the bottom of the sea. Tourists can also take boat trips to the islands. One of the most enjoyable things is the trip to Mieu island, where Tri Nguyen Aquarium was built in 19th century. This aquarium is now home to different kinds of colourful fish.
+              </p>
+              <p>
+                Tourists can spend an evening visiting a fishing village where they eat a lot of local seafood such as crabs, shrimps and several kinds of fish. All are fresh and delicious.
+              </p>
+            </div>
+          </div>
+        `
+      },
+      37: {
+        title: "Part 11: Text Completion (Hoàn thành đoạn văn)",
+        instruction: "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.",
+        passageHtml: `
+          <div class="bg-indigo-50/70 border-2 border-indigo-200 rounded-2xl p-5 space-y-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-800">🌎 Reading Text (Questions 37 - 40)</div>
+            <p class="text-slate-800 text-sm sm:text-base leading-relaxed">
+              One of my favorite vacation places is Mexico. I really like the weather there because <strong>(37) _________</strong>. 
+              The people are very nice too. <strong>(38) _________</strong>. The food is really good. 
+              Mexico City is a very interesting place to visit. It has some great museums and lots of fascinating old buildings. 
+              The hotels are too expensive to stay but <strong>(39) _________</strong>. 
+              For example, you can stay at one of the beach resorts like Acapulco. 
+              If you are planning to visit Mexico, <strong>(40) _________</strong>.
+            </p>
+            <div class="bg-white rounded-xl p-4 border border-indigo-200 space-y-1.5 text-sm text-slate-800">
+              <div class="font-bold text-indigo-900 mb-1">Các câu / cụm từ cho sẵn:</div>
+              <div><span class="font-bold text-indigo-700">A.</span> it never gets cold.</div>
+              <div><span class="font-bold text-indigo-700">B.</span> They never laugh at my bad Spanish.</div>
+              <div><span class="font-bold text-indigo-700">C.</span> there are more affordable options.</div>
+              <div><span class="font-bold text-indigo-700">D.</span> you should definitely see the Mayan temples near Merida.</div>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    // Danh sách 40 câu hỏi đầy đủ
+    const QUESTIONS = [
+      {
+        id: 1,
+        questionHtml: "Question 1. Choose the word whose underlined part differs from the other three in pronunciation:",
+        options: [
+          "arriv<span class='underline-phonetic'>ed</span>",
+          "hop<span class='underline-phonetic'>ed</span>",
+          "receiv<span class='underline-phonetic'>ed</span>",
+          "believ<span class='underline-phonetic'>ed</span>"
+        ],
+        answer: 1, // B
+        explanation: "Đáp án đúng là <strong>B. hoped</strong>. Quy tắc phát âm đuôi <strong>-ed</strong>: <em>hoped</em> kết thúc bằng âm vô thanh /p/ nên đuôi -ed phát âm là <strong>/t/</strong> (/həʊpt/). Các từ còn lại (<em>arrived, received, believed</em>) kết thúc bằng âm hữu thanh (/v/) nên đuôi -ed phát âm là <strong>/d/</strong>."
+      },
+      {
+        id: 2,
+        questionHtml: "Question 2. Choose the word whose underlined part differs from the other three in pronunciation:",
+        options: [
+          "<span class='underline-phonetic'>d</span>uck",
+          "indivi<span class='underline-phonetic'>d</span>ual",
+          "<span class='underline-phonetic'>d</span>uring",
+          "<span class='underline-phonetic'>d</span>ance"
+        ],
+        answer: 1, // B
+        explanation: "Đáp án đúng là <strong>B. individual</strong>. Chữ <strong>d</strong> ở giữa trong <em>individual</em> (/ˌɪndɪˈvɪdʒuəl/) được phát âm là <strong>/dʒ/</strong>, trong khi ở các từ <em>duck</em> (/dʌk/), <em>during</em> (/ˈdjʊərɪŋ/), <em>dance</em> (/dɑːns/) chữ <strong>d</strong> được phát âm là <strong>/d/</strong>."
+      },
+      {
+        id: 3,
+        questionHtml: "Question 3. Choose the word that differs from the other three in the position of primary stress:",
+        options: [
+          "attractive",
+          "traditional",
+          "forgettable",
+          "necessary"
+        ],
+        answer: 3, // D
+        explanation: "Đáp án đúng là <strong>D. necessary</strong>. Từ <em>necessary</em> (/ˈnesəsəri/) có trọng âm rơi vào <strong>âm tiết thứ 1</strong>. Ba từ còn lại đều có trọng âm rơi vào <strong>âm tiết thứ 2</strong>: <em>attractive</em> (/əˈtræktɪv/), <em>traditional</em> (/trəˈdɪʃənl/), <em>forgettable</em> (/fəˈɡetəbl/)."
+      },
+      {
+        id: 4,
+        questionHtml: "Question 4. Choose the word that differs from the other three in the position of primary stress:",
+        options: [
+          "canteen",
+          "forest",
+          "island",
+          "wonder"
+        ],
+        answer: 0, // A
+        explanation: "Đáp án đúng là <strong>A. canteen</strong>. Từ <em>canteen</em> (/kænˈtiːn/) có trọng âm rơi vào <strong>âm tiết thứ 2</strong>. Các danh từ 2 âm tiết còn lại đều nhấn trọng âm ở <strong>âm tiết thứ 1</strong>: <em>forest</em> (/ˈfɒrɪst/), <em>island</em> (/ˈaɪlənd/), <em>wonder</em> (/ˈwʌndə(r)/)."
+      },
+      {
+        id: 5,
+        questionHtml: "Question 5. _______ is a kind of large warm bag for sleeping in, used by campers.",
+        options: [
+          "Sleeping bag",
+          "Handbag",
+          "Nylon",
+          "Wallet"
+        ],
+        answer: 0, // A
+        explanation: "Đáp án đúng là <strong>A. Sleeping bag</strong> (túi ngủ) — một loại túi lớn giữ ấm để ngủ, thường được người đi cắm trại (campers) sử dụng. Các từ khác: <em>Handbag</em> (túi xách tay), <em>Nylon</em> (ni-lông), <em>Wallet</em> (ví tiền)."
+      },
+      {
+        id: 6,
+        questionHtml: "Question 6. You ____________ tell him about this now because it's very important.",
+        options: [
+          "to mustn’t",
+          "must",
+          "to must",
+          "mustn’t"
+        ],
+        answer: 1, // B
+        explanation: "Đáp án đúng là <strong>B. must</strong>. Động từ khuyết thiếu <strong>must + V (nguyên thể không 'to')</strong> diễn tả sự cần thiết, bắt buộc. Về nghĩa: 'Bạn phải nói cho anh ấy biết chuyện này ngay bây giờ vì nó rất quan trọng'."
+      },
+      {
+        id: 7,
+        questionHtml: "Question 7. Two hundred and sixty students _____________ in the action-research study.",
+        options: [
+          "participated",
+          "look at",
+          "take",
+          "making"
+        ],
+        answer: 0, // A
+        explanation: "Đáp án đúng là <strong>A. participated</strong>. Cụm động từ <strong>participate in</strong> có nghĩa là 'tham gia vào'. Ở đây chia thì quá khứ đơn <em>participated</em> để kể lại một nghiên cứu đã thực hiện."
+      },
+      {
+        id: 8,
+        questionHtml: "Question 8. The ______ Fansipan is located in Lao Cai province, about 9km southwest of Sapa town.",
+        options: [
+          "tourists",
+          "natural",
+          "provinces",
+          "Mount"
+        ],
+        answer: 3, // D
+        explanation: "Đáp án đúng là <strong>D. Mount</strong>. <strong>Mount Fansipan</strong> có nghĩa là 'Đỉnh núi Fansipan' (tọa lạc tại tỉnh Lào Cai, cách thị trấn Sa Pa khoảng 9km về phía Tây Nam)."
+      },
+      {
+        id: 9,
+        questionHtml: "Question 9. Visitors can join ____________ activities in Ha Long Bay.",
+        options: [
+          "excitement",
+          "excitingly",
+          "exciting",
+          "excite"
+        ],
+        answer: 2, // C
+        explanation: "Đáp án đúng là <strong>C. exciting</strong>. Trước danh từ <em>activities</em> (các hoạt động) cần một tính từ để bổ nghĩa. Tính từ đuôi <strong>-ing</strong> (<em>exciting</em>: thú vị, hào hứng) dùng để miêu tả tính chất của sự vật/hoạt động."
+      },
+      {
+        id: 10,
+        questionHtml: "Question 10. How _________ sugar do you need for your tea, Mum?",
+        options: [
+          "many",
+          "some",
+          "much",
+          "any"
+        ],
+        answer: 2, // C
+        explanation: "Đáp án đúng là <strong>C. much</strong>. Danh từ <em>sugar</em> (đường) là danh từ không đếm được nên khi hỏi số lượng ta dùng cấu trúc <strong>How much + danh từ không đếm được</strong>."
+      },
+      {
+        id: 11,
+        questionHtml: "Question 11. Tuan Chau is one ____________ the largest islands.",
+        options: [
+          "of",
+          "to",
+          "at",
+          "in"
+        ],
+        answer: 0, // A
+        explanation: "Đáp án đúng là <strong>A. of</strong>. Cấu trúc cố định: <strong>one of the + tính từ so sánh nhất + danh từ số nhiều</strong> (một trong những... nhất). 'Tuần Châu là một trong những hòn đảo lớn nhất'."
+      },
+      {
+        id: 12,
+        questionHtml: "Question 12. Where can we meet? – “_________”",
+        options: [
+          "How about eating out?",
+          "How about meeting at the school gate?",
+          "I don’t want to meet",
+          "We can have some meat"
+        ],
+        answer: 1, // B
+        explanation: "Đáp án đúng là <strong>B. How about meeting at the school gate?</strong> Câu hỏi <em>'Where can we meet?'</em> hỏi về địa điểm gặp mặt ('Chúng ta có thể gặp nhau ở đâu?'), nên câu đề xuất địa điểm 'Gặp ở cổng trường thì sao?' là phù hợp nhất."
+      },
+      {
+        id: 13,
+        questionHtml: "Question 13. Choose the best option for blank (13) in the announcement:",
+        options: [
+          "remember",
+          "special",
+          "amazing",
+          "boring"
+        ],
+        answer: 2, // C
+        explanation: "Đáp án đúng là <strong>C. amazing</strong>. Trước chỗ trống có mạo từ <strong>an</strong> nên từ cần điền phải bắt đầu bằng một nguyên âm (u, e, o, a, i) và là tính từ bổ nghĩa cho danh từ <em>journey</em>. <strong>an amazing journey</strong> = một hành trình tuyệt vời."
+      },
+      {
+        id: 14,
+        questionHtml: "Question 14. Choose the best option for blank (14) in the announcement:",
+        options: [
+          "forget",
+          "forgettable",
+          "unforgettably",
+          "unforgettable"
+        ],
+        answer: 3, // D
+        explanation: "Đáp án đúng là <strong>D. unforgettable</strong>. Sau động từ to-be (<em>are</em>) và trạng từ chỉ mức độ (<em>truly</em>) cần một tính từ tích cực miêu tả cảnh đẹp Việt Nam: <strong>truly unforgettable</strong> (thực sự khó quên)."
+      },
+      {
+        id: 15,
+        questionHtml: "Question 15. Choose the best option for blank (15) in the announcement:",
+        options: [
+          "to bring",
+          "bringing",
+          "bring",
+          "brings"
+        ],
+        answer: 0, // A
+        explanation: "Đáp án đúng là <strong>A. to bring</strong>. Cấu trúc <strong>Don't forget + to V</strong> dùng để nhắc nhở ai đừng quên làm một việc cần thiết trong tương lai ('Đừng quên mang theo ba lô với các vật dụng thiết yếu...')."
+      },
+      {
+        id: 16,
+        questionHtml: "Question 16. Choose the best option for blank (16) in the announcement:",
+        options: [
+          "but",
+          "and",
+          "so",
+          "for"
+        ],
+        answer: 1, // B
+        explanation: "Đáp án đúng là <strong>B. and</strong>. Cấu trúc liên từ tương quan: <strong>both A and B</strong> (vừa A vừa B). 'Hãy làm cho chuyến đi này vừa vui vẻ vừa an toàn!'"
+      },
+      {
+        id: 17,
+        questionHtml: `
+          <div class="mb-2 font-semibold">Question 17. Put the sentences (a-d) in the correct order to make a logical paragraph:</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-sm space-y-1.5 font-normal text-slate-700">
+            <div><strong>a.</strong> In autumn, my family goes camping in Ba Vi National Park.</div>
+            <div><strong>b.</strong> My family loves travelling and we have been to many beautiful places in Viet Nam.</div>
+            <div><strong>c.</strong> In spring, we usually travel to the northwest of the country.</div>
+            <div><strong>d.</strong> In places such as Moc Chau or Bac Ha, we can enjoy beautiful apricot and peach blossoms together with the cold fresh air.</div>
+          </div>
+        `,
+        options: [
+          "a - c - d - a",
+          "a - d - c - b",
+          "b - a - d - c",
+          "b - c - a - d"
+        ],
+        answer: 3, // D
+        explanation: "Đáp án đúng là <strong>D. b - c - a - d</strong>. Câu <strong>(b)</strong> là câu chủ đề mở đầu đoạn văn giới thiệu sở thích du lịch của gia đình; tiếp theo lần lượt liệt kê các chuyến đi theo mùa trong năm: mùa xuân đi Tây Bắc <strong>(c)</strong>, mùa thu đi cắm trại ở Vườn quốc gia Ba Vì <strong>(a)</strong>, và mở rộng chi tiết các điểm đến thưởng ngoạn hoa mận, hoa đào cùng không khí se lạnh <strong>(d)</strong>."
+      },
+      {
+        id: 18,
+        questionHtml: "Question 18. Choose the sentence that can end the text (in Question 17) most suitably:",
+        options: [
+          "We love travelling",
+          "This is an unforgettable experience",
+          "I have an unforgettable experience",
+          "The more we travel, the more we love our country."
+        ],
+        answer: 3, // D
+        explanation: "Đáp án đúng là <strong>D. The more we travel, the more we love our country.</strong> ('Càng đi du lịch nhiều, chúng tôi càng thêm yêu đất nước mình'). Câu kết này đúc kết trọn vẹn cảm xúc xuyên suốt đoạn văn về những chuyến đi của cả gia đình ('we')."
+      },
+      {
+        id: 19,
+        questionHtml: "Question 19. Choose the best option for blank (19) in the passage:",
+        options: [
+          "lot",
+          "a lot",
+          "a lots",
+          "many"
+        ],
+        answer: 1, // B
+        explanation: "Đáp án đúng là <strong>B. a lot</strong>. Ngay sau chỗ trống đã có giới từ <strong>of</strong>, vì vậy ta điền <strong>a lot</strong> để tạo thành cụm <strong>a lot of</strong> (nhiều)."
+      },
+      {
+        id: 20,
+        questionHtml: "Question 20. Choose the best option for blank (20) in the passage:",
+        options: [
+          "This",
+          "There",
+          "That",
+          "These"
+        ],
+        answer: 1, // B
+        explanation: "Đáp án đúng là <strong>B. There</strong>. Cấu trúc giới thiệu sự tồn tại ở dạng số nhiều: <strong>There are + danh từ số nhiều</strong> ('Có hai con sông dài ở Việt Nam...')."
+      },
+      {
+        id: 21,
+        questionHtml: "Question 21. Choose the best option for blank (21) in the passage:",
+        options: [
+          "longest",
+          "long",
+          "longer",
+          "length"
+        ],
+        answer: 0, // A
+        explanation: "Đáp án đúng là <strong>A. longest</strong>. Trước chỗ trống có mạo từ <strong>the</strong> và phạm vi so sánh là <em>in the South-East Asia</em> (ở Đông Nam Á) nên dùng tính từ so sánh nhất: <strong>the longest</strong> (dài nhất)."
+      },
+      {
+        id: 22,
+        questionHtml: "Question 22. Choose the best option for blank (22) in the passage:",
+        options: [
+          "flow",
+          "flowes",
+          "flew",
+          "flows"
+        ],
+        answer: 3, // D
+        explanation: "Đáp án đúng là <strong>D. flows</strong>. Câu diễn tả sự thật hiển nhiên về địa lý nên chia ở thì hiện tại đơn. Chủ ngữ <em>The Mekong River</em> là danh từ số ít nên động từ <em>flow</em> thêm <strong>-s</strong> thành <strong>flows</strong>."
+      },
+      {
+        id: 23,
+        questionHtml: "Question 23. Choose the best option for blank (23) in the passage:",
+        options: [
+          "river",
+          "lake",
+          "mountain",
+          "landscape"
+        ],
+        answer: 2, // C
+        explanation: "Đáp án đúng là <strong>C. mountain</strong>. Fansipan là ngọn núi cao nhất Việt Nam (<em>the highest mountain in Viet Nam</em>)."
+      },
+      {
+        id: 24,
+        questionHtml: "Question 24. Choose the best option for blank (24) in the passage:",
+        options: [
+          "high",
+          "tall",
+          "long",
+          "deep"
+        ],
+        answer: 0, // A
+        explanation: "Đáp án đúng là <strong>A. high</strong>. Để diễn tả độ cao của núi, tòa nhà so với mực nước biển hoặc mặt đất, tiếng Anh dùng tính từ <strong>high</strong> (<em>3,143 meters high</em>). <em>Tall</em> thường dùng cho người, cây cối hoặc vật mảnh khảnh."
+      },
+      {
+        id: 25,
+        questionHtml: "Question 25. Choose the sentence that is closest in meaning to: <em>“I’m sure you are very tired after working so hard.”</em>",
+        options: [
+          "You must being very tired after working so hard.",
+          "You must very tired after working so hard.",
+          "You must to be very tired after working so hard.",
+          "You must be very tired after working so hard."
+        ],
+        answer: 3, // D
+        explanation: "Đáp án đúng là <strong>D. You must be very tired after working so hard.</strong> Động từ khuyết thiếu <strong>must + V (nguyên thể)</strong> dùng để suy đoán chắc chắn ở hiện tại ('Chắc hẳn bạn đang rất mệt sau khi làm việc vất vả')."
+      },
+      {
+        id: 26,
+        questionHtml: "Question 26. Choose the sentence that is closest in meaning to: <em>“Remember to wear suncream and bring water.”</em>",
+        options: [
+          "Don't forget wearing suncream and bringing water.",
+          "Don't forget to wear suncream and to bring water.",
+          "Forget to wear suncream and bring water.",
+          "Don't forget wear suncream and bring water."
+        ],
+        answer: 1, // B
+        explanation: "Đáp án đúng là <strong>B. Don't forget to wear suncream and to bring water.</strong> Cấu trúc đồng nghĩa: <strong>Remember + to V</strong> (Nhớ làm gì) = <strong>Don't forget + to V</strong> (Đừng quên làm gì)."
+      },
+      {
+        id: 27,
+        questionHtml: "Question 27. Choose the correct sentence made from the cues: <em>I / often / get home / quickly / because / there / little traffic / on the road.</em>",
+        options: [
+          "I often get home quickly because there is little traffic on the road.",
+          "I often quickly get home because there are little traffic on the road.",
+          "I get home often quickly because there is few traffic on the road.",
+          "I quickly often get home because there is little traffics on the road."
+        ],
+        answer: 0, // A
+        explanation: "Đáp án đúng là <strong>A. I often get home quickly because there is little traffic on the road.</strong><br>• Trạng từ tần suất <em>often</em> đứng trước động từ thường <em>get</em>; trạng từ chỉ cách thức <em>quickly</em> đứng sau cụm động từ <em>get home</em>.<br>• Danh từ <em>traffic</em> (giao thông) không đếm được nên đi với <strong>there is</strong> và <strong>little</strong>."
+      },
+      {
+        id: 28,
+        questionHtml: "Question 28. Choose the correct sentence made from the cues: <em>There / compass / sleeping bag / and / some plasters / in / their backpack.</em>",
+        options: [
+          "There is compass, a sleeping bag, and some plasters in their backpack.",
+          "There are a compass, a sleeping bag and some plasters in their backpack.",
+          "There is a compass, a sleeping bag and some plasters in their backpack.",
+          "There are compass, sleeping bag, and some plasters in their backpack."
+        ],
+        answer: 2, // C
+        explanation: "Đáp án đúng là <strong>C. There is a compass, a sleeping bag and some plasters in their backpack.</strong> Trong cấu trúc liệt kê với <em>There is / There are</em>, động từ <em>to be</em> chia theo danh từ đứng gần nó nhất: <em>a compass</em> (1 chiếc la bàn - danh từ đếm được số ít có mạo từ <em>a</em>) nên dùng <strong>There is</strong>."
+      },
+      {
+        id: 29,
+        questionHtml: `
+          <div class="space-y-3">
+            <div class="font-semibold">Question 29. What is the meaning of the sign below?</div>
+            <div class="flex justify-center">
+              <div class="bg-white border-2 border-slate-200 rounded-2xl p-4 shadow-sm inline-flex flex-col items-center">
+                <!-- Biển báo minh họa: PUSH DOOR -->
+                <svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Biển báo đẩy cửa PUSH">
+                  <rect x="8" y="8" width="144" height="144" rx="18" fill="#0284C7" stroke="#0369A1" stroke-width="4"/>
+                  <rect x="16" y="16" width="128" height="128" rx="12" stroke="white" stroke-width="2.5" stroke-dasharray="4 3"/>
+                  <!-- Khung cửa -->
+                  <rect x="92" y="32" width="32" height="72" rx="3" fill="white" fill-opacity="0.2" stroke="white" stroke-width="3"/>
+                  <line x1="100" y1="32" x2="100" y2="104" stroke="white" stroke-width="2"/>
+                  <!-- Hình người đang đẩy cửa -->
+                  <circle cx="56" cy="46" r="9" fill="white"/>
+                  <path d="M56 58 L52 80 L40 102 M52 80 L66 102" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M55 62 L88 66" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                  <!-- Mũi tên đẩy -->
+                  <path d="M72 52 L88 52 M83 47 L89 52 L83 57" stroke="#FDE047" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Chữ PUSH -->
+                  <rect x="34" y="112" width="92" height="24" rx="6" fill="white"/>
+                  <text x="80" y="129" text-anchor="middle" fill="#0369A1" font-family="Inter, sans-serif" font-weight="800" font-size="16" letter-spacing="1.5">PUSH</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        `,
+        options: [
+          "You need to pull the door to open it.",
+          "The door is always open and does not need to be opened.",
+          "The door will open by itself.",
+          "You need to push the door to open it."
+        ],
+        answer: 0, // A
+        explanation: "Đáp án đúng là <strong>A. You need to pull the door to open it.</strong> Biển báo có hình người dùng tay kéo cánh cửa về phía mình cùng chữ <strong>PULL</strong> (Kéo), nghĩa là bạn cần kéo cửa để mở."
+      },
+      {
+        id: 30,
+        questionHtml: `
+          <div class="space-y-3">
+            <div class="font-semibold">Question 30. What is the meaning of the sign below?</div>
+            <div class="flex justify-center">
+              <div class="bg-white border-2 border-slate-200 rounded-2xl p-4 shadow-sm inline-flex flex-col items-center">
+                <!-- Biển báo minh họa: CAUTION CHILDREN -->
+                <svg width="170" height="160" viewBox="0 0 170 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Biển báo cảnh báo có trẻ em">
+                  <!-- Hình tam giác cảnh báo -->
+                  <path d="M85 14 L154 134 C157 139 153 146 147 146 L23 146 C17 146 13 139 16 134 L85 14 Z" fill="#FEF08A" stroke="#DC2626" stroke-width="10" stroke-linejoin="round"/>
+                  <!-- Hình 2 trẻ em -->
+                  <!-- Bé lớn -->
+                  <circle cx="72" cy="74" r="7" fill="#1E293B"/>
+                  <path d="M72 83 L70 105 L60 126 M70 105 L82 126 M60 92 L72 88 L88 94" stroke="#1E293B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Bé nhỏ hơn -->
+                  <circle cx="98" cy="84" r="6" fill="#1E293B"/>
+                  <path d="M98 92 L97 110 L89 126 M97 110 L107 126 M88 96 L98 96 L110 103" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="mt-1 text-xs font-extrabold tracking-wider text-rose-700 uppercase">Caution: Children</span>
+              </div>
+            </div>
+          </div>
+        `,
+        options: [
+          "There are no children in this area at the moment.",
+          "Be careful and look out for children who may be in this area.",
+          "Children are not permitted to be in this area.",
+          "Children are playing in this area right now."
+        ],
+        answer: 1, // B
+        explanation: "Đáp án đúng là <strong>B. Be careful and look out for children who may be in this area.</strong> Biển báo tam giác viền đỏ nền vàng là biển cảnh báo nguy hiểm, bên trong có hình hai em nhỏ biểu thị khu vực có trẻ em qua lại — nhắc nhở mọi người chú ý quan sát, cẩn thận với trẻ em có thể xuất hiện trong khu vực này."
+      },
+      {
+        id: 31,
+        questionHtml: "Question 31. What is the main idea of the passage?",
+        options: [
+          "Nha Trang is famous for its seafood markets.",
+          "Nha Trang is a beautiful city with many activities for tourists.",
+          "Nha Trang only attracts scuba divers and swimmers.",
+          "Nha Trang is the capital of Vietnam."
+        ],
+        answer: 1, // B
+        explanation: "Đáp án đúng là <strong>B. Nha Trang is a beautiful city with many activities for tourists.</strong> Toàn bài giới thiệu Nha Trang là thiên đường nhiệt đới xinh đẹp với bãi cát trắng và nhiều hoạt động thú vị cho du khách (tắm bùn, bơi lội, lặn biển, đi thuyền ra đảo Miễu thăm thủy cung Trí Nguyên, thăm làng chài ăn hải sản)."
+      },
+      {
+        id: 32,
+        questionHtml: "Question 32. Which of the following is NOT TRUE according to the passage?",
+        options: [
+          "Tourists can swim and dive in Nha Trang.",
+          "Mieu Island is home to Tri Nguyen Aquarium.",
+          "The fish at the aquarium are mostly dangerous.",
+          "Seafood in Nha Trang is fresh and delicious."
+        ],
+        answer: 2, // C
+        explanation: "Đáp án đúng là <strong>C. The fish at the aquarium are mostly dangerous.</strong> Câu này <strong>SAI</strong> so với bài đọc vì đoạn 2 nêu rõ: <em>'This aquarium is now home to different kinds of colourful fish'</em> (Thủy cung là nơi sinh sống của nhiều loài cá đầy màu sắc, chứ không phải cá nguy hiểm)."
+      },
+      {
+        id: 33,
+        questionHtml: "Question 33. Which of the following is NOT an activity mentioned in the passage?",
+        options: [
+          "Scuba diving",
+          "Snorkeling",
+          "Visiting fishing villages",
+          "Surfing"
+        ],
+        answer: 3, // D
+        explanation: "Đáp án đúng là <strong>D. Surfing</strong> (lướt sóng). Bài đọc có nhắc đến <em>scuba diving</em> (lặn có bình khí), <em>snorkeling</em> (lặn ống thở) và <em>visiting a fishing village</em> (thăm làng chài), hoàn toàn không nhắc tới <em>surfing</em>."
+      },
+      {
+        id: 34,
+        questionHtml: "Question 34. The word “tropical” is OPPOSITE in meaning to:",
+        options: [
+          "beautiful",
+          "coastal",
+          "snowy",
+          "hot"
+        ],
+        answer: 2, // C
+        explanation: "Đáp án đúng là <strong>C. snowy</strong>. Từ <strong>tropical</strong> nghĩa là 'thuộc vùng nhiệt đới' (khí hậu nóng ẩm), nên trái nghĩa với <strong>snowy</strong> (có tuyết rơi / lạnh giá)."
+      },
+      {
+        id: 35,
+        questionHtml: "Question 35. The word “various” in the passage is CLOSEST in meaning to:",
+        options: [
+          "boring",
+          "different",
+          "dangerous",
+          "small"
+        ],
+        answer: 1, // B
+        explanation: "Đáp án đúng là <strong>B. different</strong>. Trong ngữ cảnh <em>'various outdoor activities'</em> (đa dạng/nhiều hoạt động ngoài trời khác nhau), <strong>various</strong> đồng nghĩa với <strong>different</strong>."
+      },
+      {
+        id: 36,
+        questionHtml: "Question 36. According to the passage, why do people visit Mieu Island?",
+        options: [
+          "To see the airport",
+          "To enjoy local music",
+          "To visit the aquarium and see colorful fish",
+          "To shop at floating markets"
+        ],
+        answer: 2, // C
+        explanation: "Đáp án đúng là <strong>C. To visit the aquarium and see colorful fish.</strong> Dẫn chứng ở đoạn 2: <em>'One of the most enjoyable things is the trip to Mieu island, where Tri Nguyen Aquarium was built in 19th century. This aquarium is now home to different kinds of colourful fish.'</em>"
+      },
+      {
+        id: 37,
+        questionHtml: "Question 37. Choose the correct option (A, B, C or D) to fill in blank (37):",
+        options: [
+          "A - it never gets cold.",
+          "B - They never laugh at my bad Spanish.",
+          "C - there are more affordable options.",
+          "D - you should definitely see the Mayan temples near Merida."
+        ],
+        answer: 0, // A
+        explanation: "Đáp án đúng là <strong>A. it never gets cold.</strong> Câu trước nói về thời tiết: <em>'I really like the weather there because...'</em> (Tôi rất thích thời tiết ở đó bởi vì trời không bao giờ trở lạnh)."
+      },
+      {
+        id: 38,
+        questionHtml: "Question 38. Choose the correct option (A, B, C or D) to fill in blank (38):",
+        options: [
+          "A - it never gets cold.",
+          "B - They never laugh at my bad Spanish.",
+          "C - there are more affordable options.",
+          "D - you should definitely see the Mayan temples near Merida."
+        ],
+        answer: 1, // B
+        explanation: "Đáp án đúng là <strong>B. They never laugh at my bad Spanish.</strong> Đại từ <em>They</em> thay thế cho <em>The people</em> ở câu liền trước ('Người dân ở đây cũng rất tốt bụng. Họ không bao giờ cười nhạo vốn tiếng Tây Ban Nha kém cỏi của tôi')."
+      },
+      {
+        id: 39,
+        questionHtml: "Question 39. Choose the correct option (A, B, C or D) to fill in blank (39):",
+        options: [
+          "A - it never gets cold.",
+          "B - They never laugh at my bad Spanish.",
+          "C - there are more affordable options.",
+          "D - you should definitely see the Mayan temples near Merida."
+        ],
+        answer: 2, // C
+        explanation: "Đáp án đúng là <strong>C. there are more affordable options.</strong> Vế trước nêu nhược điểm <em>'The hotels are too expensive to stay but...'</em> (Khách sạn thì quá đắt để ở nhưng có nhiều lựa chọn phải chăng hơn — ví dụ như các khu nghỉ dưỡng bãi biển ở Acapulco)."
+      },
+      {
+        id: 40,
+        questionHtml: "Question 40. Choose the correct option (A, B, C or D) to fill in blank (40):",
+        options: [
+          "A - it never gets cold.",
+          "B - They never laugh at my bad Spanish.",
+          "C - there are more affordable options.",
+          "D - you should definitely see the Mayan temples near Merida."
+        ],
+        answer: 3, // D
+        explanation: "Đáp án đúng là <strong>D. you should definitely see the Mayan temples near Merida.</strong> Mệnh đề điều kiện <em>'If you are planning to visit Mexico,...'</em> (Nếu bạn đang có kế hoạch đến thăm Mexico, bạn nhất định nên ghé thăm các đền thờ người Maya gần Merida)."
+      }
+    ];
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG (STATE MANAGEMENT)
+    // =========================================================================
+    // phase: 'taking' (làm bài & chấm tức thì từng câu) | 'summary_first' (đã xem tổng kết lần 1) | 'retrying' (đang sửa các câu sai ở cuối bài) | 'final' (hoàn tất)
+    let state = {
+      phase: 'taking',
+      userAnswers: new Array(QUESTIONS.length).fill(null), // Lưu lựa chọn lần 1 (0-3)
+      retryAnswers: {}, // Lưu lựa chọn sửa lại ở cuối bài { questionIdx: optionIdx }
+      wrongIndicesFromFirst: [], // Danh sách index các câu sai ở lần 1
+      retryUsed: false
+    };
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    // =========================================================================
+    // KHỞI TẠO GIAO DIỆN CÂU HỎI & BẢNG ĐIỀU HƯỚNG
+    // =========================================================================
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      QUESTIONS.forEach((q, idx) => {
+        // Nếu câu hỏi bắt đầu một phần thi mới, chèn tiêu đề phần & đoạn văn tương ứng
+        if (SECTIONS_META[q.id]) {
+          const meta = SECTIONS_META[q.id];
+          const sectionHeader = document.createElement('div');
+          sectionHeader.className = 'bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3';
+          sectionHeader.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wide">
+                ${meta.title}
+              </span>
+            </div>
+            <p class="text-sm text-slate-600 italic">${meta.instruction}</p>
+            ${meta.passageHtml ? meta.passageHtml : ''}
+          `;
+          container.appendChild(sectionHeader);
+        }
+
+        // Thẻ từng câu hỏi
+        const card = document.createElement('div');
+        card.id = `question-card-${q.id}`;
+        card.className = 'bg-white rounded-2xl border-2 border-slate-200 p-5 sm:p-6 shadow-sm transition-all duration-200';
+
+        // Đáp án hiệu lực của câu này (ưu tiên đáp án sửa lại nếu đã sửa xong ở cuối bài)
+        const hasRetriedThis = Object.prototype.hasOwnProperty.call(state.retryAnswers, idx);
+        const effectiveAnswer = hasRetriedThis ? state.retryAnswers[idx] : state.userAnswers[idx];
+        const isAnswered = effectiveAnswer !== null;
+        const userCorrect = isAnswered && effectiveAnswer === q.answer;
+
+        // Badge trạng thái góc phải
+        let statusPillHtml = '';
+        if (isAnswered) {
+          if (hasRetriedThis) {
+            statusPillHtml = userCorrect
+              ? `<span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Đã sửa: Đúng</span>`
+              : `<span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Đã sửa: Sai</span>`;
+          } else {
+            statusPillHtml = userCorrect
+              ? `<span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Đúng</span>`
+              : `<span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Sai</span>`;
+          }
+        }
+
+        // Danh sách 4 đáp án A, B, C, D (khóa ngay lập tức ngay sau khi học sinh chọn xong 1 câu)
+        const optionsHtml = q.options.map((optText, optIdx) => {
+          const isSelected = effectiveAnswer === optIdx;
+          const isCorrectOption = q.answer === optIdx;
+
+          let btnClasses = 'border-slate-200 bg-slate-50/60 hover:bg-emerald-50/60 hover:border-emerald-300 text-slate-800';
+          let circleClasses = 'bg-white border-slate-300 text-slate-700';
+          let rightIcon = '';
+
+          if (isAnswered) {
+            if (isCorrectOption) {
+              btnClasses = 'border-emerald-600 bg-emerald-50 text-emerald-950 font-medium';
+              circleClasses = 'bg-emerald-600 border-emerald-600 text-white';
+              rightIcon = `<span class="ml-auto text-emerald-700 font-bold text-xs sm:text-sm shrink-0">✓ Đáp án đúng</span>`;
+            } else if (isSelected && !isCorrectOption) {
+              btnClasses = 'border-rose-500 bg-rose-50 text-rose-950';
+              circleClasses = 'bg-rose-600 border-rose-600 text-white';
+              rightIcon = `<span class="ml-auto text-rose-600 font-bold text-xs sm:text-sm shrink-0">✕ Bạn chọn</span>`;
+            } else {
+              btnClasses = 'border-slate-200 bg-slate-50/40 text-slate-500 opacity-80';
+              circleClasses = 'bg-slate-100 border-slate-200 text-slate-400';
+            }
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="selectOption(${idx}, ${optIdx})"
+              ${isAnswered ? 'disabled' : ''}
+              class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-center gap-3 ${btnClasses} ${isAnswered ? 'cursor-default' : 'cursor-pointer'}"
+            >
+              <span class="w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-sm shrink-0 transition ${circleClasses}">
+                ${LETTERS[optIdx]}
+              </span>
+              <span class="text-sm sm:text-base leading-snug">${optText}</span>
+              ${rightIcon}
+            </button>
+          `;
+        }).join('');
+
+        // Hộp giải thích chi tiết (hiển thị NGAY LẬP TỨC sau khi làm xong 1 câu)
+        const explanationHtml = isAnswered ? `
+          <div class="mt-4 p-4 rounded-xl border text-sm leading-relaxed animate-fade-in ${
+            userCorrect
+              ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950'
+              : 'bg-rose-50/80 border-rose-200 text-rose-950'
+          }">
+            <div class="font-bold mb-1 flex items-center gap-1.5 ${userCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+              <span>${userCorrect ? '✅ Chính xác!' : '❌ Chưa chính xác!'}</span>
+              <span>Giải thích chi tiết:</span>
+            </div>
+            <div class="text-slate-800">${q.explanation}</div>
+          </div>
+        ` : '';
+
+        // Cập nhật viền thẻ câu hỏi ngay sau khi trả lời
+        if (isAnswered) {
+          card.classList.remove('border-slate-200');
+          card.classList.add(userCorrect ? 'border-emerald-300' : 'border-rose-300');
+        }
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3 mb-3.5">
+            <div class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              ${q.questionHtml}
+            </div>
+            ${statusPillHtml}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${optionsHtml}
+          </div>
+          ${explanationHtml}
+        `;
+
+        container.appendChild(card);
+      });
+
+      if (state.phase === 'retrying') {
+        renderRetryQuestionsSection();
+      }
+
+      renderNavigator();
+      updateProgress();
+    }
+
+    // =========================================================================
+    // XỬ LÝ CHỌN ĐÁP ÁN TỨC THÌ CHO TỪNG CÂU
+    // =========================================================================
+    function selectOption(questionIdx, optionIdx) {
+      // Nếu câu hỏi đã trả lời rồi thì khóa không cho chọn lại trực tiếp ở danh sách chính
+      if (state.userAnswers[questionIdx] !== null) return;
+
+      hideToast();
+      state.userAnswers[questionIdx] = optionIdx;
+      renderQuiz();
+
+      // Khi học sinh vừa hoàn thành câu thứ 40, tự động mở bảng tổng kết ở cuối bài
+      const allDone = state.userAnswers.every(ans => ans !== null);
+      if (allDone && state.phase === 'taking') {
+        setTimeout(() => {
+          handleFirstSubmit(true);
+        }, 450);
+      }
+    }
+
+    // Xử lý chọn lại đáp án cho câu sai ở khu vực cuối bài (chỉ được chọn 1 lần duy nhất)
+    function selectRetryOption(questionIdx, optionIdx) {
+      if (state.phase !== 'retrying') return;
+      // Mỗi câu sai chỉ được trả lời lại 1 lần duy nhất
+      if (Object.prototype.hasOwnProperty.call(state.retryAnswers, questionIdx)) return;
+
+      hideToast();
+      state.retryAnswers[questionIdx] = optionIdx;
+      renderQuiz();
+    }
+
+    // Render khu vực riêng ở cuối bài chỉ chứa các câu sai để làm lại 1 lần duy nhất
+    function renderRetryQuestionsSection() {
+      const listContainer = document.getElementById('retryQuestionsList');
+      listContainer.innerHTML = '';
+
+      const retriedCount = Object.keys(state.retryAnswers).length;
+      const totalWrong = state.wrongIndicesFromFirst.length;
+      document.getElementById('retryProgressPill').textContent = `Đã sửa ${retriedCount}/${totalWrong} câu`;
+
+      state.wrongIndicesFromFirst.forEach(idx => {
+        const q = QUESTIONS[idx];
+        const firstWrongChoice = state.userAnswers[idx];
+        const hasRetried = Object.prototype.hasOwnProperty.call(state.retryAnswers, idx);
+        const retryChoice = hasRetried ? state.retryAnswers[idx] : null;
+        const retryCorrect = hasRetried && retryChoice === q.answer;
+
+        const retryCard = document.createElement('div');
+        retryCard.id = `retry-card-${q.id}`;
+        retryCard.className = `rounded-2xl border-2 p-5 bg-white shadow-sm transition-all ${
+          !hasRetried
+            ? 'border-amber-300'
+            : retryCorrect
+              ? 'border-emerald-400'
+              : 'border-rose-400'
+        }`;
+
+        const optionsHtml = q.options.map((optText, optIdx) => {
+          const isPrevWrong = optIdx === firstWrongChoice;
+          const isSelectedNow = retryChoice === optIdx;
+          const isCorrectOption = optIdx === q.answer;
+
+          let btnClasses = 'border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 text-slate-800';
+          let circleClasses = 'bg-white border-slate-300 text-slate-700';
+          let tagHtml = '';
+
+          if (!hasRetried) {
+            if (isPrevWrong) {
+              btnClasses = 'border-rose-200 bg-rose-50/50 text-rose-800 opacity-75';
+              circleClasses = 'bg-rose-100 border-rose-300 text-rose-700';
+              tagHtml = `<span class="ml-auto text-xs font-semibold text-rose-600 shrink-0">(Đã chọn sai ở lần 1)</span>`;
+            }
+          } else {
+            if (isCorrectOption) {
+              btnClasses = 'border-emerald-600 bg-emerald-50 text-emerald-950 font-medium';
+              circleClasses = 'bg-emerald-600 border-emerald-600 text-white';
+              tagHtml = `<span class="ml-auto text-emerald-700 font-bold text-xs shrink-0">✓ Đáp án đúng</span>`;
+            } else if (isSelectedNow && !isCorrectOption) {
+              btnClasses = 'border-rose-500 bg-rose-50 text-rose-950';
+              circleClasses = 'bg-rose-600 border-rose-600 text-white';
+              tagHtml = `<span class="ml-auto text-rose-600 font-bold text-xs shrink-0">✕ Lần sửa lại</span>`;
+            } else {
+              btnClasses = 'border-slate-200 bg-slate-50/40 text-slate-500 opacity-75';
+              circleClasses = 'bg-slate-100 border-slate-200 text-slate-400';
+            }
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="selectRetryOption(${idx}, ${optIdx})"
+              ${hasRetried ? 'disabled' : ''}
+              class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-center gap-3 ${btnClasses} ${hasRetried ? 'cursor-default' : 'cursor-pointer'}"
+            >
+              <span class="w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-sm shrink-0 ${circleClasses}">
+                ${LETTERS[optIdx]}
+              </span>
+              <span class="text-sm sm:text-base leading-snug">${optText}</span>
+              ${tagHtml}
+            </button>
+          `;
+        }).join('');
+
+        const retryExplanationHtml = hasRetried ? `
+          <div class="mt-3.5 p-3.5 rounded-xl border text-sm leading-relaxed animate-fade-in ${
+            retryCorrect
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+              : 'bg-rose-50 border-rose-200 text-rose-950'
+          }">
+            <div class="font-bold mb-1 ${retryCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+              ${retryCorrect ? '✅ Sửa chính xác! (+0.25 điểm)' : '❌ Vẫn chưa đúng (Đã hết lượt sửa câu này)'}
+            </div>
+            <div class="text-slate-800">${q.explanation}</div>
+          </div>
+        ` : '';
+
+        retryCard.innerHTML = `
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div class="text-base font-bold text-slate-900 leading-snug">
+              ${q.questionHtml}
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-bold ${
+              !hasRetried
+                ? 'bg-amber-100 text-amber-800'
+                : retryCorrect
+                  ? 'bg-emerald-100 text-emerald-800'
+                  : 'bg-rose-100 text-rose-800'
+            }">
+              ${!hasRetried ? 'Còn 1 lần sửa' : retryCorrect ? 'Sửa đúng' : 'Sửa sai'}
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${optionsHtml}
+          </div>
+          ${retryExplanationHtml}
+        `;
+
+        listContainer.appendChild(retryCard);
+      });
+    }
+
+    // =========================================================================
+    // BẢNG ĐIỀU HƯỚNG NHANH (1 - 40) & THANH TIẾN ĐỘ / ĐIỂM TRỰC TIẾP
+    // =========================================================================
+    function getEffectiveAnswer(idx) {
+      if (Object.prototype.hasOwnProperty.call(state.retryAnswers, idx)) {
+        return state.retryAnswers[idx];
+      }
+      return state.userAnswers[idx];
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById('questionNavGrid');
+      grid.innerHTML = '';
+
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q.id;
+        btn.onclick = () => {
+          // Nếu đang ở chế độ sửa câu sai và câu này nằm trong danh sách sai, cuộn xuống thẻ sửa ở cuối
+          if (state.phase === 'retrying' && state.wrongIndicesFromFirst.includes(idx)) {
+            const retryEl = document.getElementById(`retry-card-${q.id}`);
+            if (retryEl) {
+              const y = retryEl.getBoundingClientRect().top + window.scrollY - 84;
+              window.scrollTo({ top: y, behavior: 'smooth' });
+              return;
+            }
+          }
+          const el = document.getElementById(`question-card-${q.id}`);
+          if (el) {
+            const y = el.getBoundingClientRect().top + window.scrollY - 84;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          }
+        };
+
+        const effAns = getEffectiveAnswer(idx);
+        const hasRetried = Object.prototype.hasOwnProperty.call(state.retryAnswers, idx);
+        let classes = 'h-9 rounded-lg font-bold text-xs border transition cursor-pointer flex items-center justify-center ';
+
+        if (state.phase === 'retrying' && state.wrongIndicesFromFirst.includes(idx) && !hasRetried) {
+          classes += 'bg-amber-100 text-amber-900 border-amber-400 animate-pulse';
+        } else if (effAns === null) {
+          classes += 'bg-slate-100 text-slate-700 border-slate-200 hover:border-emerald-400';
+        } else if (effAns === q.answer) {
+          classes += 'bg-emerald-600 text-white border-emerald-600 shadow-xs';
+        } else {
+          classes += 'bg-rose-500 text-white border-rose-500';
+        }
+
+        btn.className = classes;
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      let correct = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const effAns = getEffectiveAnswer(idx);
+        if (effAns !== null) {
+          answered++;
+          if (effAns === q.answer) correct++;
+        }
+      });
+
+      const pct = Math.round((answered / QUESTIONS.length) * 100);
+      const currentScore = ((correct / QUESTIONS.length) * 10).toFixed(2);
+
+      document.getElementById('answeredCount').textContent = answered;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('liveScoreDisplay').textContent = `${currentScore} / 10`;
+
+      const navScoreChip = document.getElementById('navScoreChip');
+      navScoreChip.textContent = `${currentScore} / 10 đ`;
+      if (answered > 0) {
+        const isCurrentlyPassing = parseFloat(currentScore) >= PASSING_SCORE;
+        navScoreChip.className = `text-xs font-extrabold px-2.5 py-1 rounded-lg border ${
+          isCurrentlyPassing
+            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+            : 'bg-amber-50 text-amber-800 border-amber-200'
+        }`;
+      }
+    }
+
+    // =========================================================================
+    // TỔNG KẾT LẦN 1, LÀM LẠI CÂU SAI 1 LẦN Ở CUỐI & TÍNH ĐIỂM CUỐI CÙNG
+    // =========================================================================
+    function handleFirstSubmit(autoTriggered = false) {
+      if (state.phase !== 'taking') return;
+
+      // Kiểm tra câu chưa làm
+      const unanswered = [];
+      state.userAnswers.forEach((ans, idx) => {
+        if (ans === null) unanswered.push(idx + 1);
+      });
+
+      if (unanswered.length > 0) {
+        showToast(
+          'warning',
+          `⚠️ Bạn còn <strong>${unanswered.length} câu chưa chọn đáp án</strong> (Câu: ${unanswered.join(', ')}). Hãy hoàn thành tất cả 40 câu để xem bảng tổng kết!`
+        );
+        const firstUnansweredEl = document.getElementById(`question-card-${unanswered[0]}`);
+        if (firstUnansweredEl) {
+          const y = firstUnansweredEl.getBoundingClientRect().top + window.scrollY - 84;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      hideToast();
+
+      // Xác định các câu làm sai ở lượt đầu
+      const wrongList = [];
+      QUESTIONS.forEach((q, idx) => {
+        if (state.userAnswers[idx] !== q.answer) {
+          wrongList.push(idx);
+        }
+      });
+
+      state.wrongIndicesFromFirst = wrongList;
+      state.phase = wrongList.length > 0 ? 'summary_first' : 'final';
+
+      document.getElementById('firstSubmitBox').classList.add('hidden');
+      document.getElementById('sidebarSubmitBtn').classList.add('hidden');
+
+      const badge = document.getElementById('statusBadge');
+      badge.className = 'hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800';
+      badge.textContent = wrongList.length > 0 ? 'Đã xong 40 câu (Có thể sửa câu sai)' : 'Hoàn thành xuất sắc (40/40)';
+
+      renderResultSummary(false);
+
+      if (!autoTriggered) {
+        document.getElementById('bottomActionSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // Mở danh sách các câu sai ở cuối bài để học sinh trả lời lại 1 lần duy nhất
+    function startRetryWrongQuestions() {
+      if (state.retryUsed || state.wrongIndicesFromFirst.length === 0) return;
+
+      state.phase = 'retrying';
+      state.retryUsed = true;
+      state.retryAnswers = {};
+
+      document.getElementById('resultSummaryBox').classList.add('hidden');
+      document.getElementById('retrySectionBox').classList.remove('hidden');
+
+      const badge = document.getElementById('statusBadge');
+      badge.className = 'hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
+      badge.textContent = `Đang sửa lại ${state.wrongIndicesFromFirst.length} câu sai`;
+
+      renderQuiz();
+
+      const retryBox = document.getElementById('retrySectionBox');
+      const y = retryBox.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+
+    // Hoàn tất lượt sửa lại câu sai và hiển thị kết quả cuối cùng
+    function finishRetryAndShowFinal() {
+      if (state.phase !== 'retrying') return;
+
+      const stillUnanswered = state.wrongIndicesFromFirst
+        .filter(idx => !Object.prototype.hasOwnProperty.call(state.retryAnswers, idx))
+        .map(idx => idx + 1);
+
+      if (stillUnanswered.length > 0) {
+        showToast(
+          'warning',
+          `⚠️ Bạn vẫn chưa chọn lại đáp án cho câu: <strong>${stillUnanswered.join(', ')}</strong>. Hãy chọn đầy đủ trước khi xem kết quả cuối cùng!`
+        );
+        const el = document.getElementById(`retry-card-${stillUnanswered[0]}`);
+        if (el) {
+          const y = el.getBoundingClientRect().top + window.scrollY - 84;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      hideToast();
+      state.phase = 'final';
+      document.getElementById('retrySectionBox').classList.add('hidden');
+
+      const badge = document.getElementById('statusBadge');
+      badge.className = 'hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
+      badge.textContent = 'Đã hoàn thành bài thi';
+
+      renderQuiz();
+      renderResultSummary(true);
+
+      document.getElementById('bottomActionSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Hiển thị bảng tổng kết điểm số, trạng thái Đạt / Chưa đạt (< 8.5 điểm) và nút làm lại
+    function renderResultSummary(isFinalAfterRetry) {
+      const rawName = document.getElementById('studentName').value.trim();
+      const rawClass = document.getElementById('studentClass').value.trim();
+      const studentLabel = rawName
+        ? `${escapeHtml(rawName)}${rawClass ? ` (${escapeHtml(rawClass)})` : ''}`
+        : 'Học sinh';
+
+      let correctCount = 0;
+      const stillWrongNumbers = [];
+
+      QUESTIONS.forEach((q, idx) => {
+        const effAns = getEffectiveAnswer(idx);
+        if (effAns === q.answer) {
+          correctCount++;
+        } else {
+          stillWrongNumbers.push(q.id);
+        }
+      });
+
+      const rawScore = (correctCount / QUESTIONS.length) * 10;
+      const formattedScore = rawScore.toFixed(2);
+      const isPassed = rawScore >= PASSING_SCORE;
+
+      const resultBox = document.getElementById('resultSummaryBox');
+      resultBox.classList.remove('hidden');
+
+      // Cho phép làm lại câu sai 1 lần duy nhất ở cuối bài nếu chưa dùng lượt sửa và có câu sai
+      const canRetryWrong = !isFinalAfterRetry && !state.retryUsed && stillWrongNumbers.length > 0;
+
+      resultBox.innerHTML = `
+        <div class="rounded-2xl border-2 p-5 sm:p-6 ${
+          isPassed
+            ? 'bg-gradient-to-br from-emerald-50 to-teal-50 border-emerald-300'
+            : 'bg-gradient-to-br from-rose-50 to-amber-50 border-rose-300'
+        }">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b ${
+            isPassed ? 'border-emerald-200' : 'border-rose-200'
+          }">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider ${isPassed ? 'text-emerald-700' : 'text-rose-700'}">
+                Tổng kết bài kiểm tra • ${studentLabel}
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold mt-1 ${isPassed ? 'text-emerald-900' : 'text-rose-900'}">
+                ${isPassed ? '🎉 ĐẠT (Từ 8.5 điểm trở lên)' : '⚠️ CHƯA ĐẠT (Dưới 8.5 điểm)'}
+              </h3>
+            </div>
+            <div class="bg-white rounded-2xl px-5 py-3 border shadow-xs text-center shrink-0 ${
+              isPassed ? 'border-emerald-200' : 'border-rose-200'
+            }">
+              <div class="text-xs font-semibold text-slate-500">Điểm tổng kết</div>
+              <div class="text-3xl font-black ${isPassed ? 'text-emerald-600' : 'text-rose-600'}">
+                ${formattedScore}<span class="text-base font-bold text-slate-400">/10</span>
+              </div>
+              <div class="text-xs font-bold text-slate-700 mt-0.5">Đúng ${correctCount} / 40 câu</div>
+            </div>
+          </div>
+
+          <div class="mt-4 space-y-3 text-sm">
+            ${
+              isPassed
+                ? `<p class="text-emerald-900 font-medium">
+                     Chúc mừng bạn đã hoàn thành xuất sắc bài thi với số điểm <strong>${formattedScore} / 10</strong> (đạt chuẩn từ 8.5 điểm trở lên).
+                   </p>`
+                : `<p class="text-rose-900 font-semibold">
+                     Điểm của bạn hiện là <strong>${formattedScore} điểm</strong> (dưới mức chuẩn <strong>8.50 điểm</strong> tương đương 34/40 câu đúng). 
+                     ${canRetryWrong
+                       ? 'Bạn có <strong>1 lần duy nhất</strong> để trả lời lại các câu sai ở cuối bài nhằm nâng điểm số, hoặc làm lại toàn bộ bài thi!'
+                       : 'Yêu cầu làm lại toàn bộ bài thi để đạt từ 8.5 điểm trở lên!'}
+                   </p>`
+            }
+
+            ${
+              stillWrongNumbers.length > 0
+                ? `<div class="bg-white/80 rounded-xl p-3.5 border ${isPassed ? 'border-emerald-200' : 'border-rose-200'}">
+                     <span class="font-bold text-slate-800">Các câu đang sai (${stillWrongNumbers.length} câu): </span>
+                     <span class="font-semibold text-rose-600">Câu ${stillWrongNumbers.join(', ')}</span>
+                   </div>`
+                : `<div class="bg-white/80 rounded-xl p-3.5 border border-emerald-200 font-bold text-emerald-800">
+                     🌟 Xuất sắc! Bạn đã trả lời đúng toàn bộ 40/40 câu hỏi!
+                   </div>`
+            }
+          </div>
+
+          <!-- Các nút hành động ở cuối bài -->
+          <div class="mt-5 pt-4 border-t ${isPassed ? 'border-emerald-200' : 'border-rose-200'} flex flex-wrap items-center gap-3">
+            ${
+              canRetryWrong
+                ? `<button
+                     type="button"
+                     onclick="startRetryWrongQuestions()"
+                     class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-white font-bold text-sm shadow-md transition cursor-pointer"
+                   >
+                     ✍️ Làm lại ${stillWrongNumbers.length} câu sai (1 lần duy nhất)
+                   </button>`
+                : ''
+            }
+
+            <button
+              type="button"
+              onclick="resetFullQuiz()"
+              class="px-5 py-3 rounded-xl ${
+                !isPassed && !canRetryWrong
+                  ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-md'
+                  : 'bg-white hover:bg-slate-100 text-slate-800 border border-slate-300'
+              } font-bold text-sm transition cursor-pointer"
+            >
+              🔄 ${!isPassed ? 'Làm lại từ đầu (Yêu cầu đạt ≥ 8.5 điểm)' : 'Làm lại toàn bộ bài thi'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Đặt lại toàn bộ bài thi từ đầu
+    function resetFullQuiz() {
+      state = {
+        phase: 'taking',
+        userAnswers: new Array(QUESTIONS.length).fill(null),
+        retryAnswers: {},
+        wrongIndicesFromFirst: [],
+        retryUsed: false
+      };
+
+      hideToast();
+      document.getElementById('firstSubmitBox').classList.remove('hidden');
+      document.getElementById('sidebarSubmitBtn').classList.remove('hidden');
+      document.getElementById('retrySectionBox').classList.add('hidden');
+      document.getElementById('resultSummaryBox').classList.add('hidden');
+
+      const badge = document.getElementById('statusBadge');
+      badge.className = 'hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
+      badge.textContent = 'Chấm tức thì từng câu';
+
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // TIỆN ÍCH THÔNG BÁO (TOAST BANNER) & BẢO MẬT HTML
+    // =========================================================================
+    function showToast(type, messageHtml) {
+      const banner = document.getElementById('toastBanner');
+      banner.classList.remove('hidden', 'bg-amber-50', 'border-amber-300', 'text-amber-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+      if (type === 'warning') {
+        banner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+      } else {
+        banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+      }
+      banner.innerHTML = `<div class="text-sm leading-relaxed">${messageHtml}</div>`;
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toastBanner');
+      banner.classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Khởi chạy ứng dụng khi trang tải xong
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
